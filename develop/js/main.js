@@ -167,7 +167,13 @@ const original = new WeakMap();
 function setLang(lang, save) {
   LANG = lang === "en" ? "en" : "hi";
   document.documentElement.lang = LANG === "en" ? "en" : "en-IN";
-  $$("[data-en]").forEach((el) => {
+  // pages are written in English (what search engines read); data-hi holds the Hinglish
+  $$("[data-hi]").forEach((el) => {
+    if (!original.has(el)) original.set(el, el.innerHTML);
+    el.innerHTML = LANG === "en" ? original.get(el) : el.getAttribute("data-hi");
+    $$("[data-wa]", el).forEach((a) => { a.href = waLink(a.dataset.wa); });
+  });
+  $$("[data-en]").forEach((el) => {   // older markup: Hinglish in the page, English in data-en
     if (!original.has(el)) original.set(el, el.innerHTML);
     el.innerHTML = LANG === "en" ? el.getAttribute("data-en") : original.get(el);
     $$("[data-wa]", el).forEach((a) => { a.href = waLink(a.dataset.wa); });
@@ -1246,12 +1252,13 @@ function mediaThumb(m, cls = "mcard__media") {
 function initGallery() {
   const grid = $("#mediaGrid");
   const vlogList = $("#vlogList");
-  const sortMedia = (arr) => arr.slice().sort((a, b) => (a.soon === b.soon ? String(b.date).localeCompare(String(a.date)) : a.soon ? 1 : -1));
-  // The live Gallery shows posts from the Ops app (Post media) plus the few fixed items in js/media-data.js
-  // (the logo reel). Items marked sample: true there only show on test sites with ?sample=1.
+  // pinned first (set in the app), "coming soon" last, newest first in between
+  const sortMedia = (arr) => arr.slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)
+    || (a.soon === b.soon ? String(b.date).localeCompare(String(a.date)) : a.soon ? 1 : -1));
+  // Everything on the live Gallery is managed in the Ops app (More → Website gallery), the logo reel included.
+  // js/media-data.js is only sample content for test sites (?sample=1).
   const SAMPLE = /\.github\.io$|^localhost$|^127\./.test(location.hostname) && /[?&]sample=1\b/.test(location.search);
-  const fixed = (window.MEDIA || []).filter((m) => SAMPLE || !m.sample);
-  let list = sortMedia(fixed);
+  let list = SAMPLE ? sortMedia(window.MEDIA || []) : [];
   let loading = !SAMPLE && !!CONFIG.forms?.endpoint;
   if (!grid && !vlogList) return;
   let filter = "all", shown = [];
@@ -1386,8 +1393,9 @@ function initGallery() {
       .then((r) => r.json())
       .then((res) => {
         const items = (res && res.ok && Array.isArray(res.items) ? res.items : []).filter((m) => m && m.title && MEDIA_TYPES[m.type]);
-        const ids = new Set(items.map((m) => m.id));
-        list = sortMedia(items.concat(fixed.filter((m) => !m.id || !ids.has(m.id))));
+        // an older backend doesn't know about the logo reel yet: show the built-in one until it's deployed
+        const builtIn = res && res.managed ? [] : (window.MEDIA || []).filter((m) => m.builtIn && !items.some((x) => x.id === m.id));
+        list = sortMedia(items.concat(builtIn));
         loading = false;
         render();
         if (!opened) openFromHash();
