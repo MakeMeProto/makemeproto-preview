@@ -3,6 +3,16 @@
 <script>
 async function cp(id,btn){const img=document.getElementById(id);const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d').drawImage(img,0,0);
 const blob=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);btn.textContent='copied '+id;}
+
+// opened from the ChatGPT tab: send the reference photos back to it
+window.addEventListener('load', async () => {
+  if (!window.opener) { document.title = 'no opener'; return; }
+  for (const f of ['ref1-front.jpg','ref2-angle.jpg','ref3-side.jpg','ref4-worn.jpg']) {
+    const buf = await (await fetch(f)).arrayBuffer();
+    window.opener.postMessage({ mmpRef: f, buf }, 'https://chatgpt.com', [buf]);
+  }
+  document.title = 'sent';
+});
 </script>
 <div><img id="r1" src="ref1-front.jpg"><button id="b1" onclick="cp('r1',this)">copy 1</button></div>
 <div><img id="r2" src="ref2-angle.jpg"><button id="b2" onclick="cp('r2',this)">copy 2</button></div>
