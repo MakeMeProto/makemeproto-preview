@@ -1,9 +1,11 @@
 <!doctype html><meta charset="utf-8"><title>send</title><body>sending…<script>
 (async () => {
-  const n = new URLSearchParams(location.search).get('n');
-  const b = await fetch(n + '.jpg').then(r => r.blob());
-  window.opener.postMessage({ mmp: n, blob: b }, 'https://chatgpt.com');
-  document.body.textContent = 'sent ' + n;
+  const ns = (new URLSearchParams(location.search).get('n') || '').split(',').filter(Boolean);
+  for (const n of ns) {
+    const b = await fetch(n + '.jpg').then(r => r.blob());
+    window.opener.postMessage({ mmp: n, blob: b, keep: true }, 'https://chatgpt.com');
+  }
+  document.body.textContent = 'sent ' + ns.length;
   setTimeout(() => window.close(), 800);
 })();
 </script>
