@@ -3,7 +3,7 @@
   const ns = (new URLSearchParams(location.search).get('n') || '').split(',').filter(Boolean);
   for (const n of ns) {
     const b = await fetch(n + '.jpg').then(r => r.blob());
-    window.opener.postMessage({ mmp: n, blob: b, keep: true }, 'https://chatgpt.com');
+    (window.opener || window.parent).postMessage({ mmp: n, blob: b, keep: true }, 'https://chatgpt.com');
   }
   document.body.textContent = 'sent ' + ns.length;
   setTimeout(() => window.close(), 800);
