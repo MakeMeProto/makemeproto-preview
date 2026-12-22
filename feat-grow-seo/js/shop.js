@@ -783,7 +783,7 @@
     const headLabel = () => sel.head === "custom" ? (sel.headCm ? `${sel.headCm} cm` : "") : (() => { const h = SIZES.find((x) => x.k === sel.head); return h ? `${h.k} (${h.cm})` : ""; })();
 
     function seo() {
-      document.title = `${p.title} | MakeMeProto Shop`;
+      document.title = `${p.title}: 3D Printed ${p.category || "Design"} | MakeMeProto`;
       const desc = (p.description || `${p.title}, 3D printed in Ahmedabad.`).replace(/\s+/g, " ").slice(0, 155);
       $('meta[name="description"]')?.setAttribute("content", desc);
       // each product is its own page for Google: its address, not the blank product.html
