@@ -263,11 +263,13 @@
     const terms = (q) => q.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter((w) => w && !FILLER.has(w));
     const cheap = (q) => terms(q).some((w) => SYN.cheap.split(" ").includes(w));
     function hit(w, text, toks) {
-      const alts = (SYNMAP.get(w) || w).split(" ").filter(Boolean);
-      if (!alts.length) return true;
-      if (alts.some((a) => text.includes(a))) return true;
-      const lim = w.length >= 7 ? 2 : w.length >= 4 ? 1 : 0;
-      return lim > 0 && toks.some((t) => (t.length >= 3 && near(w, t) <= lim) || (t.length > w.length && near(w, t.slice(0, w.length)) <= (lim > 1 ? 1 : 0) && w.length >= 5));
+      const alts = (SYNMAP.has(w) ? SYNMAP.get(w) : w).split(" ").filter(Boolean);
+      if (!alts.length) return true;   // a word like "sasta" only changes the order
+      // whole words (or their start, for plurals like lamp → lamps), so "lamp" doesn't find "planter"
+      if (alts.some((a) => toks.some((t) => t === a || (a.length >= 4 && t.startsWith(a))))) return true;
+      if (w.length >= 5 && text.includes(w)) return true;
+      const lim = w.length >= 7 ? 2 : w.length >= 3 ? 1 : 0;
+      return lim > 0 && toks.some((t) => t.length >= Math.max(3, w.length) - 1 && (w.length > 3 || t.length === 4) && near(w, t) <= lim);
     }
     function qMatch(p, q) {
       const ws = terms(q); if (!ws.length) return true;
