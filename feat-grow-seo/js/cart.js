@@ -89,7 +89,14 @@
     return `<div class="mempty__picks"><p class="mempty__pickh hand">${"crowd favourites, start here"} <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 6c10 0 20 2 30 12m0 0-1-8m1 8-8-1"/></svg></p>
       <div class="mempty__pickrow">${list.map((p) => `<a class="mempty__pick" href="${productUrl(p)}"><img src="${esc((p.thumbs || p.images)[0])}" alt="" loading="lazy" decoding="async"><b>${esc(p.title)}</b><span>${rs(p.price || 0)}</span></a>`).join("")}</div></div>`;
   };
+  // a first-time visitor has no shop list saved yet: fetch it once and add the favourites when it arrives
+  const fillPicks = () => {
+    const box = document.querySelector(".mempty:not(.mempty--small)");
+    if (!box || box.querySelector(".mempty__picks")) return;
+    products().then(() => { const b = document.querySelector(".mempty:not(.mempty--small)"); if (b && !b.querySelector(".mempty__picks")) b.insertAdjacentHTML("beforeend", picksHtml()); });
+  };
   api.empty = ({ icon = "bag", title, word = "empty", text = "", small = false, tilt = "", wish = true }) => {
+    if (!small) setTimeout(fillPicks, 0);
     const w = api.wish().length;
     const second = icon === "heart"
       ? `<a href="shop.html?gift=1" class="btn btn--ghost">${"Try the gift finder"}</a>`
