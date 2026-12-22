@@ -4272,3 +4272,38 @@ body[data-page="product"] .appcard { bottom: calc(96px + env(safe-area-inset-bot
 .field-row--even { grid-template-columns: 1fr 1fr; }
 @media (max-width: 900px) { .bulk { grid-template-columns: 1fr; gap: 28px; } }
 @media (max-width: 560px) { .bulk__uses { grid-template-columns: 1fr; } .field-row--even { grid-template-columns: 1fr; gap: 0; } }
+
+/* =========================================================
+   Final polish pass (Dec 2026): phones never wider than the screen, one font for every control, comfy tap areas
+   ========================================================= */
+/* every button and field uses the site's font (browsers default buttons to Arial) */
+button, input, select, textarea { font-family: inherit; }
+/* file pickers look like our ghost buttons, not the browser's grey "Choose File" */
+input[type="file"] { font: 500 .9rem var(--f-body); color: var(--ink-2); max-width: 100%; }
+input[type="file"]::file-selector-button { margin-right: 12px; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--white); color: var(--ink); font: 700 .88rem var(--f-body); cursor: pointer; transition: background .2s, color .2s; }
+input[type="file"]::file-selector-button:hover { background: var(--ink); color: var(--paper); }
+/* phones: columns may shrink below their longest word or field, so nothing pushes the page wider than the screen */
+@media (max-width: 900px) {
+  .cpage { grid-template-columns: minmax(0, 1fr); }
+  .cpage > *, .copage__main > *, .legal__wrap > * { min-width: 0; }
+}
+@media (max-width: 860px) { .legal__wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .shopbar { grid-template-columns: minmax(0, 1fr) var(--ctl) auto; }
+  .shopbar__search { min-width: 0; }
+  .shopbar__search input { min-width: 0; width: 100%; }
+}
+/* the top bar on small phones: same buttons, a little tighter, so the row fits 360–400px screens */
+@media (max-width: 420px) {
+  .nav__inner { gap: 2px; }
+  .navicons { gap: 0; }
+  .navicon, .nav__toggle { width: 38px; height: 38px; }
+  .nav__toggle span { left: 10px; right: 10px; }
+  .nav__toggle span:first-child { top: 14px; }
+  .nav__toggle span:last-child { top: 23px; }
+  .nav__toggle[aria-expanded="true"] span:first-child, .nav__toggle[aria-expanded="true"] span:last-child { top: 18.5px; }
+  .langbtn { margin: 0 2px; }
+}
+/* small text buttons get a bigger invisible tap area (at least ~40px) without changing how they look */
+.sfilters__clear, .pdp__sizebtn, .cline__later, .cline__remove, #sampleBtn, .ex__try, .again { position: relative; }
+.sfilters__clear::after, .pdp__sizebtn::after, .cline__later::after, .cline__remove::after, #sampleBtn::after, .ex__try::after, .again::after { content: ""; position: absolute; inset: -12px -6px; }
