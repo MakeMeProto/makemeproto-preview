@@ -4356,7 +4356,8 @@ dialog button:focus:not(:focus-visible), [role="dialog"] button:focus:not(:focus
 .pcard__add:hover { background: #2b2b2b; color: var(--paper); }
 .btn--ink.pdp__add:hover, .qv__cta .btn--ink:hover, .btn--ink.pdpbar__add:hover { background: #2b2b2b; }
 /* footer on laptops: the Contact column takes the leftover room and wraps, so the email never runs off the edge */
-@media (min-width: 1181px) { .footer__top { grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr); } .footer__cols { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr) minmax(0, 1fr) minmax(0, 1.2fr); justify-content: stretch; gap: 28px 28px; } }
+@media (min-width: 1181px) { .footer__top { grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr); } .footer__cols { grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.5fr); justify-content: stretch; gap: 28px 28px; } }
 .footer__reach { min-width: 0; }
 .footer__reach a, .footer__reach span { overflow-wrap: anywhere; }
 [aria-modal="true"] button:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+.footer__col { grid-template-columns: minmax(0, 1fr); }
