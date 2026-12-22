@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>send</title><body>sending…<script>
+(async () => {
+  const q = new URLSearchParams(location.search), ns = (q.get('n') || '').split(','), us = (q.get('u') || '').split('|');
+  for (let i = 0; i < ns.length; i++) {
+    const b = await fetch(us[i]).then(r => r.blob());
+    (window.opener || window.parent).postMessage({ mmp: ns[i], blob: b }, 'https://chatgpt.com');
+  }
+  document.body.textContent = 'sent ' + ns.length;
+  setTimeout(() => window.close(), 800);
+})();
+</script>
