@@ -96,7 +96,7 @@
       : wish && w ? `<a href="wishlist.html" class="btn btn--ghost">${"See your wishlist"} (${w})</a>`
       : `<a href="pricing.html#quote" class="btn btn--ghost">${"Get a custom print"}</a>`;
     const t = String(title), i = t.lastIndexOf(word), head = i >= 0 ? `${esc(t.slice(0, i))}<span class="squiggle">${esc(word)}</span>${esc(t.slice(i + word.length))}` : esc(t);
-    return `<div class="mempty no-reveal${small ? " mempty--small" : ""}">
+    return `<div class="mempty mempty--${icon} no-reveal${small ? " mempty--small" : ""}">
       <span class="mempty__tape" aria-hidden="true"></span>
       <span class="mempty__art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${EMPTY_ICONS[icon] || EMPTY_ICONS.bag}</svg>
         <svg class="mempty__star" viewBox="0 0 24 24"><path d="M12 2v6M12 16v6M2 12h6M16 12h6M5 5l3.5 3.5M15.5 15.5 19 19M19 5l-3.5 3.5M8.5 15.5 5 19"/></svg><i></i></span>
