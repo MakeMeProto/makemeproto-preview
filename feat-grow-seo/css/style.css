@@ -4558,10 +4558,10 @@ dialog button:focus:not(:focus-visible), [role="dialog"] button:focus:not(:focus
    WhatsApp buttons are WhatsApp green, everywhere (any button that opens WhatsApp)
    ========================================================= */
 :root { --wa: #1DA851; --wa-dark: #168A42; }
-.btn--wa, .btn[data-wa]:not(.makeit__chip), a.btn[href*="wa.me"], a.btn[href*="api.whatsapp"], .xbtn.xbtn--wa {
+.btn--wa, .btn[data-wa]:not(.makeit__chip), a.btn[href*="wa.me"]:not(.makeit__chip), a.btn[href*="api.whatsapp"]:not(.makeit__chip), .xbtn.xbtn--wa {
   background: var(--wa); border-color: var(--wa); color: #fff; box-shadow: 0 10px 22px -14px rgba(22,138,66,.9); }
-.btn--wa:hover, .btn[data-wa]:not(.makeit__chip):hover, a.btn[href*="wa.me"]:hover, a.btn[href*="api.whatsapp"]:hover, .xbtn.xbtn--wa:hover { background: var(--wa-dark); border-color: var(--wa-dark); color: #fff; }
-.btn--wa svg, .btn[data-wa] svg, a.btn[href*="wa.me"] svg { color: #fff; fill: currentColor; }
+.btn--wa:hover, .btn[data-wa]:not(.makeit__chip):hover, a.btn[href*="wa.me"]:not(.makeit__chip):hover, a.btn[href*="api.whatsapp"]:not(.makeit__chip):hover, .xbtn.xbtn--wa:hover { background: var(--wa-dark); border-color: var(--wa-dark); color: #fff; }
+.btn--wa svg, .btn[data-wa]:not(.makeit__chip) svg, a.btn[href*="wa.me"]:not(.makeit__chip) svg { color: #fff; fill: currentColor; }
 .btn--wa:disabled { background: var(--wa); opacity: .5; }
 
 /* home: "Liked it? Get it made for real" – each choice is its own sticky-note colour, not three identical pills */
