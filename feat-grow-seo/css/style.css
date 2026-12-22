@@ -4294,7 +4294,7 @@ input[type="file"]::file-selector-button:hover { background: var(--ink); color: 
   .shopbar__search input { min-width: 0; width: 100%; }
 }
 /* the top bar on small phones: same buttons, a little tighter, so the row fits 360–400px screens */
-@media (max-width: 420px) {
+@media (max-width: 460px) {
   .nav__inner { gap: 2px; }
   .navicons { gap: 0; }
   .navicon, .nav__toggle { width: 38px; height: 38px; }
