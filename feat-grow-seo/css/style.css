@@ -4521,3 +4521,4 @@ dialog button:focus:not(:focus-visible), [role="dialog"] button:focus:not(:focus
 .qv__box::-webkit-scrollbar { display: none; }
 /* full-screen photo: always opens at normal size, the whole photo visible */
 .pview__img { width: auto; height: auto; max-width: 100vw; max-height: 100dvh; transform: none; }
+.pview__x:focus, .pview__x:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(255,255,255,.3); }
