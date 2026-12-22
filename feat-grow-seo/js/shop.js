@@ -113,7 +113,7 @@
             ${head === "custom" ? `<label class="field"><span class="sr-only">${"Head circumference (cm)"}</span><input type="number" data-qcm inputmode="decimal" min="40" max="75" step="0.5" value="${esc(headCm)}" placeholder="${"Head size in cm, e.g. 57"}"></label>` : ""}</div>` : ""}
           <div class="qv__row"><p class="qv__lab">${"Quantity"}</p><span class="qty"><button type="button" data-qqty="-1" aria-label="${"Less"}">−</button><output>${qty}</output><button type="button" data-qqty="1" aria-label="${"More"}">+</button></span></div>
           ${err ? `<p class="qv__err" role="alert">${esc(err)}</p>` : ""}
-          <div class="qv__cta"><button type="button" class="btn btn--ink" data-qgo="add">${"Add to cart"}</button><button type="button" class="btn btn--accent" data-qgo="buy">${"Buy now"}</button></div>
+          <div class="qv__cta"><button type="button" class="btn btn--ink" data-qgo="add">${CART_SVG}<span>${"Add to cart"}</span></button><button type="button" class="btn btn--accent" data-qgo="buy">${BOLT_SVG}<span>${"Buy now"}</span></button></div>
           <a class="qv__more" href="${productUrl(p)}">${"See full details"} →</a>
         </div></div>`;
       const pics = $(".qv__pics", d);
@@ -893,7 +893,7 @@
       // phones: a bar with the total and the order button, while the real button is off screen
       let bar = $("#pdpBar");
       if (!bar) { bar = document.createElement("div"); bar.id = "pdpBar"; bar.className = "pdpbar"; document.body.appendChild(bar); }
-      bar.innerHTML = `<div class="pdpbar__price"><span class="mono">${"Total"}</span><b id="pdpBarTotal">${inr(total())}</b></div><button type="button" class="btn btn--ink pdpbar__add" aria-label="${"Add to cart"}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></button><button type="button" class="btn btn--accent pdpbar__go">${"Buy now"}</button>`;
+      bar.innerHTML = `<div class="pdpbar__price"><span class="mono">${"Total"}</span><b id="pdpBarTotal">${inr(total())}</b></div><button type="button" class="btn btn--ink pdpbar__add" aria-label="${"Add to cart"}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg></button><button type="button" class="btn btn--accent pdpbar__go">${BOLT_SVG}<span>${"Buy now"}</span></button>`;
       $(".pdpbar__add", bar).addEventListener("click", () => addToCart(false));
       $(".pdpbar__go", bar).addEventListener("click", () => addToCart(true));
       if ("IntersectionObserver" in window) {
