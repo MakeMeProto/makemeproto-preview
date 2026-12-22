@@ -336,7 +336,7 @@
       ${q.gift && q.gift.message ? `<p class="csum__row csum__row--muted"><span>${"Message card"}</span><span>Free</span></p>` : ""}
       <p class="csum__row csum__row--total"><span>${"Total amount"}</span><b>${inr(q.total)}</b></p>
       ${q.saved + (q.bulk ? q.bulk.off : 0) + (q.coupon && q.coupon.ok ? q.coupon.off : 0) > 0 ? `<p class="csave">🎉 ${"You save"} <b>${inr(q.saved + (q.bulk ? q.bulk.off : 0) + (q.coupon && q.coupon.ok ? q.coupon.off : 0))}</b>${" on this order"}</p>` : ""}
-      ${q.freeGift && !q.freeGift.earned && q.freeGift.more > 0 ? `<p class="cnudge">🎁 ${`Add ${inr(q.freeGift.more)} more and get ${esc(q.freeGift.text)} free`}</p>` : ""}
+      ${q.freeGift && !q.freeGift.earned && q.freeGift.more > 0 ? `<p class="cnudge">🎁 ${`Add ${inr(q.freeGift.more)} more for a free gift: ${esc(q.freeGift.text)}`}</p>` : ""}
       ${q.nextTier ? `<p class="cnudge">📦 ${`Add ${q.nextTier.more} more ${q.nextTier.more === 1 ? "piece" : "pieces"} to save ${q.nextTier.pct}%`}</p>` : ""}
     </div>`;
   api.couponHtml = (q, msg) => {
