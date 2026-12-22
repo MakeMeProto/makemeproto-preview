@@ -76,7 +76,7 @@
   const PEN_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>`;
   // big black "Add to cart" (adds straight away, or opens the customise sheet when a name, photo or head size is needed)
   // + a small orange button: Buy now, or Customise for made-to-order designs
-  const cardBtns = (p) => `<span class="pcard__btns"><button type="button" class="pcard__add" data-quick="add" data-id="${esc(p.id)}">${CART_SVG}<span>${"Add to cart"}</span></button>${needsChoice(p)
+  const cardBtns = (p) => `<span class="pcard__btns"><button type="button" class="pcard__add" data-quick="add" data-id="${esc(p.id)}" aria-label="${"Add to cart"}: ${esc(p.title)}">${CART_SVG}<span>${"Add"}<i class="pcard__addmore"> ${"to cart"}</i></span></button>${needsChoice(p)
     ? `<button type="button" class="pcard__buy" data-quick="custom" data-id="${esc(p.id)}" aria-label="${"Customise"} ${esc(p.title)}" title="${"Customise"}">${PEN_SVG}</button>`
     : `<button type="button" class="pcard__buy" data-quick="buy" data-id="${esc(p.id)}" aria-label="${"Buy now"}: ${esc(p.title)}" title="${"Buy now"}">${BOLT_SVG}</button>`}</span>`;
   const card = (p) => { CARD_P.set(p.id, p); return `<div class="pcardw has-btns">${cardLink(p)}${heart(p, "wish--card")}${cardBtns(p)}</div>`; };
