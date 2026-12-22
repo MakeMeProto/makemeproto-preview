@@ -4321,3 +4321,13 @@ input[type="file"]::file-selector-button:hover { background: var(--ink); color: 
 /* cart receipt and checkout column: never wider than the phone */
 .csum, .copage__main { grid-template-columns: minmax(0, 1fr); }
 .csum > *, .copage__main > *, .receipt > * { min-width: 0; }
+/* cart lines: quantity, "Save for later" and "Remove" wrap neatly, never squeezed into two-line labels */
+.cline__row { flex-wrap: wrap; row-gap: 10px; }
+.cline__later, .cline__remove { white-space: nowrap; }
+/* checkout steps on phones: only the current step keeps its name, the others are just numbered circles */
+@media (max-width: 560px) {
+  .costeps li + li::before { width: 14px; margin: 0 6px; }
+  .costeps li:not(.is-now) { font-size: 0; gap: 0; }
+  .costeps li:not(.is-now) span { font-size: .8rem; }
+}
+dialog button:focus:not(:focus-visible), [role="dialog"] button:focus:not(:focus-visible) { outline: none; box-shadow: none; }
