@@ -239,7 +239,7 @@
     const FILLER = new Set("ke ka ki ko liye lie ek wala wali wale chahiye chaiye mujhe mere mera meri hai h kuch koi aur and for a an the of to my me with in mein se please pls plz".split(" "));
     const SYN = {
       keychain: "keychain key chain keyring kichain keychan keychian kechain chabi chaabi chabhi challa",
-      lamp: "lamp lamps light batti lampshade nightlamp night lithophane",
+      lamp: "lamp lamps batti lampshade nightlamp lithophane",
       ganesh: "ganesh ganesha ganpati ganapati ganeshji vinayak bappa murti idol idols moorti",
       gift: "gift gifts tohfa tohfaa uphaar present surprise",
       mask: "mask masks mukhota helmet cowl",
