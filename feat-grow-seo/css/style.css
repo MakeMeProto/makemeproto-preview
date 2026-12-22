@@ -4318,3 +4318,6 @@ input[type="file"]::file-selector-button:hover { background: var(--ink); color: 
   .landing__table th, .landing__table td { padding: 9px 8px; overflow-wrap: anywhere; }
   .landing__table td:last-child { white-space: normal; }
 }
+/* cart receipt and checkout column: never wider than the phone */
+.csum, .copage__main { grid-template-columns: minmax(0, 1fr); }
+.csum > *, .copage__main > *, .receipt > * { min-width: 0; }
