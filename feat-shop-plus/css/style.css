@@ -4151,13 +4151,13 @@ body.ssort-on::after { content: ""; position: fixed; inset: 0; z-index: 59; back
 
 /* ---- checkout: saved addresses ---- */
 .coaddr { margin: 4px 0 18px; }
-.coaddr__h { margin: 0 0 8px; font: 700 1.2rem/1 var(--f-hand); color: var(--accent-ink); }
+.coaddr__h { margin: 0 0 8px; font-weight: 700; font-size: .9rem; color: var(--ink); }
 .coaddr__list { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 8px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .coaddr__item { flex: 0 0 auto; width: 210px; display: grid; gap: 3px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--white); text-align: left; cursor: pointer; scroll-snap-align: start; font: inherit; color: var(--ink); }
 .coaddr__item b { font-size: .95rem; }
 .coaddr__item span { font-size: .85rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .coaddr__item small { font-size: .78rem; color: var(--muted); }
-.coaddr__item.is-on { border-color: var(--ink); box-shadow: 3px 3px 0 var(--accent); }
+.coaddr__item.is-on { border: 2px solid var(--ink); box-shadow: 0 8px 18px -12px rgba(0,0,0,.35); }
 .coaddr__new { width: 150px; border-style: dashed; }
 .coaddr__new b { color: var(--accent-ink); }
 
