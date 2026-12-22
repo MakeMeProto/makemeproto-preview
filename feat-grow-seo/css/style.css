@@ -4449,3 +4449,4 @@ dialog button:focus:not(:focus-visible), [role="dialog"] button:focus:not(:focus
 /* cart and wishlist empty pages are the same page: one centred card, same width, same spacing, same colours */
 .mempty, .pgrid > .mempty { width: 100%; max-width: 620px; margin: 32px auto 0; }
 .pgrid.is-empty { display: block; }
+#wishCount:empty { display: none; }
