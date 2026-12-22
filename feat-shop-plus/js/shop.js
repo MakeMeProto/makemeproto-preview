@@ -318,19 +318,20 @@
       $("[data-clear]", grid)?.addEventListener("click", clearAll);
       activeChips(); watchMore();
     }
-    const STEP = 12; let shown = [], upto = 0, moreIo = null;
+    const STEP = 12; let shown = [], upto = 0;
     function more() {
       const m = $("#shopMore", grid); if (!m || upto >= shown.length) return;
       const next = shown.slice(upto, upto + STEP); upto += next.length;
       m.insertAdjacentHTML("beforebegin", next.map(card).join(""));
-      if (upto >= shown.length) m.outerHTML = customTile(); else watchMore();
+      if (upto >= shown.length) m.outerHTML = customTile();
     }
+    // load the next cards when the end of the list is within about a screen (also after a fast fling past it)
+    let moreBusy = false;
     function watchMore() {
-      moreIo?.disconnect(); const m = $("#shopMore", grid); if (!m) return;
-      if (!("IntersectionObserver" in window)) { while ($("#shopMore", grid)) more(); return; }
-      moreIo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { moreIo.disconnect(); requestAnimationFrame(more); } }, { rootMargin: "0px 0px 900px 0px" });
-      moreIo.observe(m);
+      if (moreBusy) return; moreBusy = true;
+      requestAnimationFrame(() => { moreBusy = false; const m = $("#shopMore", grid); if (m && m.getBoundingClientRect().top < innerHeight + 900) { more(); watchMore(); } });
     }
+    addEventListener("scroll", watchMore, { passive: true });
     const up = document.createElement("button");
     up.type = "button"; up.className = "totop"; up.setAttribute("aria-label", "Back to top"); up.hidden = true;
     up.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`;
