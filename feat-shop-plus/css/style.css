@@ -4150,7 +4150,7 @@ body.ssort-on::after { content: ""; position: fixed; inset: 0; z-index: 59; back
 }
 
 /* ---- checkout: saved addresses ---- */
-.coaddr { margin: 0 0 18px; }
+.coaddr { margin: 4px 0 18px; }
 .coaddr__h { margin: 0 0 8px; font: 700 1.2rem/1 var(--f-hand); color: var(--accent-ink); }
 .coaddr__list { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 8px; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .coaddr__item { flex: 0 0 auto; width: 210px; display: grid; gap: 3px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--white); text-align: left; cursor: pointer; scroll-snap-align: start; font: inherit; color: var(--ink); }

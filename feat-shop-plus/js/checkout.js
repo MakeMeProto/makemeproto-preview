@@ -52,8 +52,11 @@
       const list = allAddrs();
       const a = b.dataset.addr === "new" ? { line1: "", line2: "", landmark: "", city: "", state: f.state, pincode: "" } : list[+b.dataset.addr];
       if (!a) return;
-      ["name", "phone", "email", "line1", "line2", "landmark", "city", "state", "pincode"].forEach((k) => { if (k in a) f[k] = a[k] || ""; });
-      pending = null; render(); if (b.dataset.addr === "new") $("#coPin", box)?.focus(); else ask();
+      ["name", "phone", "email", "line1", "line2", "landmark", "city", "state", "pincode"].forEach((k) => {
+        if (!(k in a)) return; f[k] = a[k] || ""; const el = $(`[data-f="${k}"]`, box); if (el) el.value = f[k];
+      });
+      $$("[data-addr]", box).forEach((x) => { const on = x === b && b.dataset.addr !== "new"; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", on); });
+      pending = null; if (b.dataset.addr === "new") $("#coPin", box)?.focus(); else ask();
     });
     function grab() {
       $$("[data-f]", box).forEach((el) => { f[el.dataset.f] = el.type === "checkbox" ? el.checked : el.value; });
@@ -106,8 +109,8 @@
               <label class="field"><span>Email <em>for your receipt, optional</em></span><input type="email" data-f="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com" value="${esc(f.email)}"></label>
             </section>
             <section class="cocard">
-              ${addrChips()}
               <h2 class="cocard__h"><span class="cocard__n hand" aria-hidden="true">2</span>Delivery address<span class="cocard__hint hand" aria-hidden="true">${T("kahan bhejna hai? 📦", "where is it headed? 📦")}</span></h2>
+              ${addrChips()}
               <div class="field-row">
                 <label class="field"><span>Pincode <em id="pinNote"></em></span><input type="text" data-f="pincode" id="coPin" autocomplete="postal-code" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" required value="${esc(f.pincode)}" placeholder="380058"></label>
                 <label class="field"><span>City</span><input type="text" data-f="city" id="coCity" autocomplete="address-level2" maxlength="60" required value="${esc(f.city)}"></label>
