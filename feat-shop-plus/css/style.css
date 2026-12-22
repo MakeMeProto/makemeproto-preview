@@ -4172,7 +4172,7 @@ body.ssort-on::after { content: ""; position: fixed; inset: 0; z-index: 59; back
   .pdp__form .ogroup__label { margin-bottom: 12px; }
   .pdp__form .ogroup__chips { gap: 10px; }
   .pdp__form .ogroup__swatches { gap: 12px; }
-  .pdp__total { margin: 18px 0 16px; padding-top: 16px; }
+  .pdp__total { margin: 6px 0 14px; padding-top: 14px; }
   .pdp__cta { gap: 12px; }
   .pdp__wa, .pdp__order { margin-top: 14px; }
   .pdp__trust { gap: 10px; margin-top: 18px; }

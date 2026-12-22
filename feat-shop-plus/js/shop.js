@@ -150,6 +150,7 @@
     });
     document.addEventListener("pointermove", (e) => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); }, { passive: true });
     ["pointerup", "pointercancel", "scroll"].forEach((n) => addEventListener(n, () => t && stop(), { passive: true, capture: true }));
+    addEventListener("pointerup", () => { if (fired) setTimeout(() => { fired = false; }, 350); }, { passive: true, capture: true });
     // the tap that ends a long-press must not open the page
     document.addEventListener("click", (e) => { if (fired && e.target.closest(".pcardw .pcard")) { e.preventDefault(); e.stopPropagation(); fired = false; } }, true);
     document.addEventListener("contextmenu", (e) => { if (e.target.closest(".pcardw .pcard")) e.preventDefault(); });
