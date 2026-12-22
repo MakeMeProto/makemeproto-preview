@@ -4303,7 +4303,11 @@ input[type="file"]::file-selector-button:hover { background: var(--ink); color: 
   .nav__toggle span:last-child { top: 23px; }
   .nav__toggle[aria-expanded="true"] span:first-child, .nav__toggle[aria-expanded="true"] span:last-child { top: 18.5px; }
   .langbtn { margin: 0 2px; }
+  .nav__inner.wrap, .nav .wrap { padding-left: 14px; padding-right: 14px; }
+  .logo { flex: 0 1 auto; min-width: 0; }
+  .logo__text { font-size: 1.2rem; }
 }
+@media (max-width: 370px) { .navicon, .nav__toggle { width: 36px; height: 36px; } .logo__text { font-size: 1.1rem; } }
 /* small text buttons get a bigger invisible tap area (at least ~40px) without changing how they look */
 .sfilters__clear, .pdp__sizebtn, .cline__later, .cline__remove, #sampleBtn, .ex__try, .again { position: relative; }
 .sfilters__clear::after, .pdp__sizebtn::after, .cline__later::after, .cline__remove::after, #sampleBtn::after, .ex__try::after, .again::after { content: ""; position: absolute; inset: -12px -6px; }
