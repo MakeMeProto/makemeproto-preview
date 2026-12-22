@@ -4195,8 +4195,9 @@ body[data-page="product"] .appcard { bottom: calc(96px + env(safe-area-inset-bot
 .shop__catsep { flex: none; width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
 .shop__cats .mfilter__btn--q { font-weight: 600; color: var(--ink-2); }
 .shop__cats .mfilter__btn--q.is-on { color: var(--paper); }
-.shop__cats .mfilter__btn--gift { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.shop__cats .mfilter__btn--gift:hover { background: var(--accent); border-color: var(--accent); }
+.shop__cats .mfilter__btn--gift { background: #fff1a8; color: var(--ink); border-color: var(--ink); font-weight: 700; }
+.shop__cats .mfilter__btn--gift:hover { background: #ffe873; }
+.gift__x:focus:not(:focus-visible) { outline: none; }
 @media (max-width: 760px) { .shop__cats { padding-top: 8px; padding-bottom: 10px; } }
 
 /* ---- shop: load more as you scroll + back to top ---- */
