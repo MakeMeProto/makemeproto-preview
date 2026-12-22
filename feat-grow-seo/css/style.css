@@ -4551,4 +4551,4 @@ dialog button:focus:not(:focus-visible), [role="dialog"] button:focus:not(:focus
   .pcard__btns .pcard__add { font-size: .76rem; letter-spacing: -.015em; }
   .pcard__btns .pcard__add svg { width: 14px; height: 14px; }
 }
-@media (max-width: 1px) { .pcard__addmore { display: none; } }   /* very narrow phones: cart icon + "Add" */
+@media (max-width: 355px) { .pcard__addmore { display: none; } }   /* very narrow phones: cart icon + "Add" */
