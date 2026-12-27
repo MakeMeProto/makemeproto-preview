@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>MakeMeProto Shop</title>
+    <link>https://makemeproto.com/shop.html</link>
+    <description>3D printed designs by MakeMeProto, Ahmedabad</description>
+    <item>
+      <g:id>P-SAMPLE01</g:id>
+      <g:title>Moon lamp</g:title>
+      <g:description>A glowing moon with real craters, printed in thin translucent layers. Comes with a warm LED and a USB cable.</g:description>
+      <g:link>https://makemeproto.com/shop/moon-lamp.html</g:link>
+      <g:image_link>https://makemeproto.com/assets/shop-sample/moon-lamp.jpg</g:image_link>
+      <g:additional_image_link>https://makemeproto.com/assets/shop-sample/moon-lamp-2.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1099.00 INR</g:price>
+      <g:sale_price>899.00 INR</g:sale_price>
+      <g:brand>MakeMeProto</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps</g:product_type>
+      <g:material>PLA</g:material>
+    </item>
+    <item>
+      <g:id>P-SAMPLE02</g:id>
+      <g:title>Wavy planter</g:title>
+      <g:description>Soft waves that catch the light. Has a drainage hole; PETG is better for outdoor use.</g:description>
+      <g:link>https://makemeproto.com/shop/wavy-planter.html</g:link>
+      <g:image_link>https://makemeproto.com/assets/shop-sample/planter.jpg</g:image_link>
+      <g:additional_image_link>https://makemeproto.com/assets/shop-sample/planter-2.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>449.00 INR</g:price>
+      <g:brand>MakeMeProto</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Planters</g:product_type>
+      <g:material>PLA/PETG</g:material>
+    </item>
+    <item>
+      <g:id>P-SAMPLE03</g:id>
+      <g:title>Name keychain</g:title>
+      <g:description>Your name in raised letters, two colours. Great for return gifts.</g:description>
+      <g:link>https://makemeproto.com/shop/name-keychain.html</g:link>
+      <g:image_link>https://makemeproto.com/assets/shop-sample/keychain.jpg</g:image_link>
+      <g:additional_image_link>https://makemeproto.com/assets/shop-sample/keychain-2.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>149.00 INR</g:price>
+      <g:brand>MakeMeProto</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Keychains</g:product_type>
+      <g:material>PLA</g:material>
+    </item>
+    <item>
+      <g:id>P-SAMPLE04</g:id>
+      <g:title>Desk organiser</g:title>
+      <g:description>Four tubes for pens, brushes and tools. Felt pads underneath.</g:description>
+      <g:link>https://makemeproto.com/shop/desk-organiser.html</g:link>
+      <g:image_link>https://makemeproto.com/assets/shop-sample/organiser.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>699.00 INR</g:price>
+      <g:brand>MakeMeProto</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Desk &amp; office</g:product_type>
+      <g:material>PLA/PETG</g:material>
+    </item>
+    <item>
+      <g:id>P-SAMPLE10</g:id>
+      <g:title>Custom photo lithophane lamp</g:title>
+      <g:description>Your favourite photo, printed into the shade. Switch it on and the picture appears.</g:description>
+      <g:link>https://makemeproto.com/shop/photo-lamp.html</g:link>
+      <g:image_link>https://makemeproto.com/assets/shop-sample/moon-lamp.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>2499.00 INR</g:price>
+      <g:sale_price>1999.00 INR</g:sale_price>
+      <g:brand>MakeMeProto</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Lamps</g:product_type>
+      <g:material>PLA</g:material>
+    </item>
+  </channel>
+</rss>
